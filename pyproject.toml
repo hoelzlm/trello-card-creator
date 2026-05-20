@@ -1,0 +1,18 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "trello-card-creator"
+version = "0.1.0"
+requires-python = ">=3.11"
+dependencies = ["requests>=2"]
+
+[project.scripts]
+trello-card-creator = "trello_card_creator.cli:main"
+
+[project.optional-dependencies]
+dev = ["pytest>=8", "pytest-mock>=3", "responses>=0.25"]
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/trello_card_creator"]
